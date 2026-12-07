@@ -77,11 +77,14 @@ function ok(data: object): ToolResult {
   };
 }
 
+// Errors are returned as isError results whose text content is the JSON envelope.
+// No structuredContent here: MCP clients validate structuredContent against the
+// tool's (success) outputSchema even on errors (see docs/SPEC-CHANGES.md, R1).
 function fail(err: AppError): ToolResult {
   const body = {
     error: { code: err.code, message: err.message, ...(err.details ? { details: err.details } : {}) },
   };
-  return { content: [{ type: "text", text: JSON.stringify(body) }], structuredContent: body, isError: true };
+  return { content: [{ type: "text", text: JSON.stringify(body) }], isError: true };
 }
 
 export interface ServerOptions {
