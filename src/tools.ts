@@ -180,15 +180,18 @@ export function createMcpServer({ db, staffId }: ServerOptions): McpServer {
         participantId: Id("Participant"),
         fundId: Id("Fund"),
         category: z.enum(svc.CATEGORIES),
-        purpose: z.string().min(3).max(500).describe("What the money is for"),
+        // Schemas check shape (types, required, enums, max length). Value rules
+        // (amount format/range, minimum lengths, key format) are business
+        // validation in service.ts, so they all return VALIDATION_ERROR (spec R3).
+        purpose: z.string().max(500).describe("What the money is for (3-500 characters)"),
         amount: z
           .string()
-          .regex(/^\d{1,7}(\.\d{1,2})?$/)
-          .describe('USD amount as a decimal string, e.g. "300.00"'),
+          .max(20)
+          .describe('USD amount as a decimal string with at most 2 decimals, e.g. "300.00"; max "1000000.00"'),
         idempotencyKey: z
           .string()
-          .regex(/^[A-Za-z0-9_-]{8,100}$/)
-          .describe("Client-generated unique key (e.g. a UUID) for safe retries"),
+          .max(100)
+          .describe("Client-generated unique key, 8-100 chars of A-Z a-z 0-9 _ - (e.g. a UUID), for safe retries"),
       },
       outputSchema: Mutation,
       annotations: WRITE,
@@ -217,7 +220,7 @@ export function createMcpServer({ db, staffId }: ServerOptions): McpServer {
     {
       title: "Reject request",
       description: "Program managers only. Reject a PENDING request. Funding is unchanged.",
-      inputSchema: { requestId: Id("Request"), reason: z.string().min(3).max(500) },
+      inputSchema: { requestId: Id("Request"), reason: z.string().max(500).describe("3-500 characters") },
       outputSchema: Mutation,
       annotations: WRITE,
     },

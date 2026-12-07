@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck (src, scripts, tests)
+        run: npm run typecheck
+      - name: Tests with coverage thresholds
+        run: npm run test:coverage
+      - name: Requirements walkthrough over MCP
+        run: npm run demo:requirements
+      - name: Reset + demo client
+        run: npm run db:reset && npm run demo

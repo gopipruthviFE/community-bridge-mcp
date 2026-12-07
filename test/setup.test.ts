@@ -35,3 +35,22 @@ describe("setup / reset (NFR-4)", () => {
     expect(res.stderr.toString()).toMatch(/db:reset/);
   });
 });
+
+describe("database helpers", () => {
+  it("resolveDbPath honours CB_DB_PATH and defaults to data/", async () => {
+    const { resolveDbPath, DEFAULT_DB_PATH, schemaExists } = await import("../src/db.js");
+    const prev = process.env.CB_DB_PATH;
+    try {
+      delete process.env.CB_DB_PATH;
+      expect(resolveDbPath()).toBe(DEFAULT_DB_PATH);
+      process.env.CB_DB_PATH = "tmp/x.db";
+      expect(resolveDbPath()).toMatch(/tmp[\\/]x\.db$/);
+    } finally {
+      if (prev === undefined) delete process.env.CB_DB_PATH;
+      else process.env.CB_DB_PATH = prev;
+    }
+    const empty = openDb(tempDbPath());
+    expect(schemaExists(empty)).toBe(false);
+    empty.close();
+  });
+});

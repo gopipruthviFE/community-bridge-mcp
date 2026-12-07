@@ -270,6 +270,15 @@ describe("input validation (AC-13)", () => {
     },
   );
 
+  it.each(["short", "has space here", "bad!chars#", "x".repeat(101)])(
+    "rejects idempotencyKey %s with VALIDATION_ERROR",
+    (k) => {
+      const before = snapshot(db);
+      expectAppError(() => submit(db, c.caseWorker, "10.00", { idempotencyKey: k }), "VALIDATION_ERROR");
+      expect(snapshot(db)).toBe(before);
+    },
+  );
+
   it("accepts the maximum amount", () => {
     expect(submit(db, c.caseWorker, "1000000.00").request.amount.cents).toBe(100_000_000);
   });

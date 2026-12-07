@@ -110,6 +110,21 @@ describe("MCP end-to-end over stdio", () => {
     },
   );
 
+  it("value errors return the VALIDATION_ERROR envelope (spec R3)", async () => {
+    const casey = await as("stf_cb_casey");
+    const base = { participantId: "par_cb_001", fundId: "fund_cb_rent", category: "RENT", purpose: "Rent help" };
+    for (const args of [
+      { ...base, amount: "1.234", idempotencyKey: randomUUID() },
+      { ...base, amount: "0.00", idempotencyKey: randomUUID() },
+      { ...base, amount: "10.00", idempotencyKey: "short" },
+      { ...base, purpose: "ab", amount: "10.00", idempotencyKey: randomUUID() },
+    ]) {
+      const res = await casey.call("create_assistance_request", args);
+      expect(res.isError).toBe(true);
+      expect(res.data.error.code).toBe("VALIDATION_ERROR");
+    }
+  });
+
   it("schema-invalid arguments are rejected before the handler", async () => {
     const casey = await as("stf_cb_casey");
     const res = await casey.client.callTool({

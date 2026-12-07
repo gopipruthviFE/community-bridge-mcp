@@ -277,6 +277,12 @@ export function createRequest(db: DB, caller: Caller, input: CreateInput): Mutat
     );
   }
   const purpose = text(input.purpose, "purpose", { min: 3, max: 500, required: true })!;
+  if (!/^[A-Za-z0-9_-]{8,100}$/.test(input.idempotencyKey ?? "")) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "idempotencyKey must be 8-100 characters of letters, digits, '_' or '-'.",
+    );
+  }
 
   const tx = db.transaction((): MutationResult => {
     // FR-9: a retried submission with the same key returns the original.

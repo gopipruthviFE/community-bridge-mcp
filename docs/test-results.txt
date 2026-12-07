@@ -1,57 +1,67 @@
  RUN  v5.1.2 .
- ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 1) 661ms
- ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 2) 616ms
- ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 3) 703ms
- ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 processes approving the same request reserve it once 596ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > discovers tools with input and output schemas 218ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > submit -> approve -> pay -> summary with three identities (AC-17) 554ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > wrong role gets FORBIDDEN 127ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > other nonprofit gets NOT_FOUND for Community Bridge records 150ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > identity undefined is UNAUTHENTICATED but tools stay discoverable 209ms
+ ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 1) 712ms
+ ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 2) 647ms
+ ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 x 3000.00 against a 10000.00 fund: exactly 3 approved (run 3) 590ms
+ ✓ test/concurrency.test.ts > concurrent approvals (NFR-2) > 10 processes approving the same request reserve it once 497ms
+ ✓ test/concurrency.test.ts > concurrent payments (FR-8, FR-9) > 10 processes paying the same request pay it once 645ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > discovers tools with input and output schemas 230ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > submit -> approve -> pay -> summary with three identities (AC-17) 487ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > wrong role gets FORBIDDEN 133ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > other nonprofit gets NOT_FOUND for Community Bridge records 135ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > identity undefined is UNAUTHENTICATED but tools stay discoverable 213ms
  ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > identity stf_nobody is UNAUTHENTICATED but tools stay discoverable 210ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > identity stf_cb_former is UNAUTHENTICATED but tools stay discoverable 207ms
- ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > schema-invalid arguments are rejected before the handler 191ms
- ✓ test/setup.test.ts > setup / reset (NFR-4) > db:reset is repeatable and wipes previous activity 130ms
- ✓ test/setup.test.ts > setup / reset (NFR-4) > server refuses to start on an uninitialised database (does not seed) 167ms
- ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-1..AC-3: submit $300 -> approve -> pay on a $10,000 fund 23ms
- ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-9: rejecting a PENDING request leaves funding unchanged 5ms
- ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-16: cent amounts accumulate exactly 3ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > identity stf_cb_former is UNAUTHENTICATED but tools stay discoverable 188ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > value errors return the VALIDATION_ERROR envelope (spec R3) 180ms
+ ✓ test/e2e.mcp.test.ts > MCP end-to-end over stdio > schema-invalid arguments are rejected before the handler 172ms
+ ✓ test/setup.test.ts > setup / reset (NFR-4) > db:reset is repeatable and wipes previous activity 103ms
+ ✓ test/setup.test.ts > setup / reset (NFR-4) > server refuses to start on an uninitialised database (does not seed) 155ms
+ ✓ test/setup.test.ts > database helpers > resolveDbPath honours CB_DB_PATH and defaults to data/ 5ms
+ ✓ test/tools.test.ts > MCP tool layer > returns structuredContent on success 32ms
+ ✓ test/tools.test.ts > MCP tool layer > maps unexpected failures to INTERNAL without leaking details 15ms
+ ✓ test/tools.test.ts > MCP tool layer > every tool returns schema-valid structuredContent in a full workflow 197ms
+ ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-1..AC-3: submit $300 -> approve -> pay on a $10,000 fund 29ms
+ ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-9: rejecting a PENDING request leaves funding unchanged 4ms
+ ✓ test/service.test.ts > happy path and budget math (FR-5, FR-6, FR-8, FR-11) > AC-16: cent amounts accumulate exactly 4ms
  ✓ test/service.test.ts > insufficient funding (FR-6) > AC-4: approval above available is refused and nothing changes 4ms
  ✓ test/service.test.ts > insufficient funding (FR-6) > AC-5: the exact remaining amount can be approved, then nothing more 4ms
  ✓ test/service.test.ts > insufficient funding (FR-6) > paid money is not available again 4ms
  ✓ test/service.test.ts > retries and transitions (FR-9) > AC-6: approving twice reserves once 3ms
- ✓ test/service.test.ts > retries and transitions (FR-9) > AC-7: paying twice pays once and returns the same payment 3ms
+ ✓ test/service.test.ts > retries and transitions (FR-9) > AC-7: paying twice pays once and returns the same payment 4ms
  ✓ test/service.test.ts > retries and transitions (FR-9) > rejecting twice is a no-op retry 3ms
- ✓ test/service.test.ts > retries and transitions (FR-9) > AC-8: disallowed transitions fail without changing state 5ms
+ ✓ test/service.test.ts > retries and transitions (FR-9) > AC-8: disallowed transitions fail without changing state 4ms
  ✓ test/service.test.ts > retries and transitions (FR-9) > paid requests cannot be rejected or re-approved 3ms
  ✓ test/service.test.ts > retries and transitions (FR-9) > AC-14: same idempotency key + same payload returns the original request 4ms
  ✓ test/service.test.ts > retries and transitions (FR-9) > AC-14: same idempotency key + different payload is a conflict 3ms
- ✓ test/service.test.ts > role restrictions (FR-3, AC-10) > only case workers create, managers decide, finance pays 15ms
- ✓ test/service.test.ts > role restrictions (FR-3, AC-10) > all roles can read 4ms
- ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > Harbor Lights staff cannot see or act on Community Bridge records 3ms
- ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > cannot create a request with another nonprofit's participant or fund 3ms
- ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > Harbor Lights payment flow does not touch Community Bridge funds 3ms
+ ✓ test/service.test.ts > role restrictions (FR-3, AC-10) > only case workers create, managers decide, finance pays 17ms
+ ✓ test/service.test.ts > role restrictions (FR-3, AC-10) > all roles can read 5ms
+ ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > Harbor Lights staff cannot see or act on Community Bridge records 5ms
+ ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > cannot create a request with another nonprofit's participant or fund 4ms
+ ✓ test/service.test.ts > cross-nonprofit isolation (FR-2, AC-11) > Harbor Lights payment flow does not touch Community Bridge funds 5ms
  ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity undefined 3ms
  ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity  3ms
- ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity     2ms
- ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity stf_unknown 2ms
- ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity stf_cb_former 2ms
- ✓ test/service.test.ts > identity (FR-1, AC-12) > resolves role and nonprofit from the server-side record 2ms
+ ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity     3ms
+ ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity stf_unknown 8ms
+ ✓ test/service.test.ts > identity (FR-1, AC-12) > rejects identity stf_cb_former 3ms
+ ✓ test/service.test.ts > identity (FR-1, AC-12) > resolves role and nonprofit from the server-side record 3ms
  ✓ test/service.test.ts > input validation (AC-13) > rejects amount 0 and writes nothing 3ms
- ✓ test/service.test.ts > input validation (AC-13) > rejects amount 0.00 and writes nothing 2ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects amount 0.00 and writes nothing 3ms
  ✓ test/service.test.ts > input validation (AC-13) > rejects amount -5 and writes nothing 2ms
- ✓ test/service.test.ts > input validation (AC-13) > rejects amount 1.234 and writes nothing 6ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects amount 1.234 and writes nothing 3ms
  ✓ test/service.test.ts > input validation (AC-13) > rejects amount abc and writes nothing 3ms
- ✓ test/service.test.ts > input validation (AC-13) > rejects amount 1000000.01 and writes nothing 4ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects amount 1000000.01 and writes nothing 3ms
  ✓ test/service.test.ts > input validation (AC-13) > rejects amount  and writes nothing 2ms
- ✓ test/service.test.ts > input validation (AC-13) > accepts the maximum amount 2ms
- ✓ test/service.test.ts > input validation (AC-13) > rejects blank purpose and blank rejection reason 2ms
- ✓ test/service.test.ts > input validation (AC-13) > unknown IDs are NOT_FOUND 2ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects idempotencyKey short with VALIDATION_ERROR 3ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects idempotencyKey has space here with VALIDATION_ERROR 2ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects idempotencyKey bad!chars# with VALIDATION_ERROR 2ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects idempotencyKey xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx with VALIDATION_ERROR 2ms
+ ✓ test/service.test.ts > input validation (AC-13) > accepts the maximum amount 13ms
+ ✓ test/service.test.ts > input validation (AC-13) > rejects blank purpose and blank rejection reason 5ms
+ ✓ test/service.test.ts > input validation (AC-13) > unknown IDs are NOT_FOUND 3ms
  ✓ test/service.test.ts > input validation (AC-13) > stored text is treated as data, not permissions (NFR-7) 3ms
  ✓ test/db-constraints.test.ts > database guards > CHECK constraint blocks committed + paid > allocation 8ms
- ✓ test/db-constraints.test.ts > database guards > trigger blocks editing a submitted request (FR-12) 14ms
- ✓ test/db-constraints.test.ts > database guards > trigger blocks transitions outside the state machine 3ms
- ✓ test/db-constraints.test.ts > database guards > composite FK blocks a request mixing nonprofits 2ms
+ ✓ test/db-constraints.test.ts > database guards > trigger blocks editing a submitted request (FR-12) 15ms
+ ✓ test/db-constraints.test.ts > database guards > trigger blocks transitions outside the state machine 4ms
+ ✓ test/db-constraints.test.ts > database guards > composite FK blocks a request mixing nonprofits 3ms
  ✓ test/money.test.ts > money (NFR-1) > parses 300 exactly 2ms
  ✓ test/money.test.ts > money (NFR-1) > parses 300.5 exactly 0ms
  ✓ test/money.test.ts > money (NFR-1) > parses 300.05 exactly 0ms
@@ -60,7 +70,7 @@
  ✓ test/money.test.ts > money (NFR-1) > parses  12.30  exactly 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed  (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed abc (AC-13) 0ms
- ✓ test/money.test.ts > money (NFR-1) > rejects malformed -5 (AC-13) 1ms
+ ✓ test/money.test.ts > money (NFR-1) > rejects malformed -5 (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed 1.234 (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed 1e3 (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed 1,000 (AC-13) 0ms
@@ -68,11 +78,11 @@
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed .5 (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed 0x10 (AC-13) 0ms
  ✓ test/money.test.ts > money (NFR-1) > rejects malformed 99999999 (AC-13) 0ms
- ✓ test/money.test.ts > money (NFR-1) > adds cent values without float drift (AC-16) 18ms
+ ✓ test/money.test.ts > money (NFR-1) > adds cent values without float drift (AC-16) 16ms
  ✓ test/money.test.ts > money (NFR-1) > formats with grouping 0ms
- Test Files  6 passed (6)
-      Tests  71 passed (71)
-   Start at  14:38:09
-   Duration  5.84s (tests 95%, import 4%, transform 1%)
-    Isolate  6 workers spawned · ~87ms startup each (spawn + environment, per file)
-             at least ~433ms faster with isolate: false — reuses workers across files instead of one per file
+ Test Files  7 passed (7)
+      Tests  81 passed (81)
+   Start at  15:56:27
+   Duration  6.90s (tests 94%, import 5%, transform 1%)
+    Isolate  7 workers spawned · ~85ms startup each (spawn + environment, per file)
+             at least ~508ms faster with isolate: false — reuses workers across files instead of one per file

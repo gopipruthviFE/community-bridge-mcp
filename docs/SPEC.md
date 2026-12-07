@@ -1,6 +1,6 @@
 # Community Bridge Emergency Assistance – MCP Server Specification
 
-Status: **v1.1**. v1.0 was committed before any code (commit `3aa2584`). Changes since then are marked **[R1]**, **[R2]** and explained in [SPEC-CHANGES.md](SPEC-CHANGES.md).
+Status: **v1.1**. v1.0 was committed before any code (commit `3aa2584`). Changes since then are marked **[R1]**–**[R3]** and explained in [SPEC-CHANGES.md](SPEC-CHANGES.md).
 
 ## 1. Context, users, goals
 
@@ -147,7 +147,7 @@ Tool results with `isError: true` whose text content is the JSON envelope `{ "er
 | `IDEMPOTENCY_CONFLICT` | same `idempotencyKey`, different payload |
 | `INTERNAL` | unexpected; message is generic, details only in logs |
 
-Schema-level argument errors (wrong type, missing field) are rejected by the SDK before the handler runs and also return `isError: true` ("Input validation error …").
+Schema-level argument errors (wrong type, missing field, unknown enum value, over max length) are rejected by the SDK before the handler runs and also return `isError: true` ("Input validation error …"). **[R3]** Value rules (amount format and range, minimum lengths, `idempotencyKey` format) are checked in the service and always return `VALIDATION_ERROR`.
 
 Check order (so nothing leaks): identity → role → load record scoped to nonprofit → validation → state/funds.
 
