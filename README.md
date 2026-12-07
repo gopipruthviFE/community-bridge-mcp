@@ -4,9 +4,19 @@ A headless [MCP](https://modelcontextprotocol.io) server for submitting, approvi
 
 ## Demo
 
+### Requirements walkthrough: proof for each requirement
+
+![Requirements walkthrough: each requirement checked over MCP with PASS/FAIL](docs/demo/requirements.gif)
+
+`npm run demo:requirements` drives the real MCP server over stdio, as the relevant fixture identity for each step. For every requirement or acceptance criterion it prints the tool call, the observed result and **PASS/FAIL**. The checks are real assertions, and the run exits non-zero if any requirement isn't met. To confirm this, I temporarily let case workers approve requests: 4 checks failed and the run exited with code 1. The video ends with the multi-process concurrency test for NFR-2. Also available as an [MP4](docs/demo/requirements.mp4) and an [asciinema cast](docs/demo/requirements.cast).
+
+### Setup, tests and MCP client demo
+
 ![Terminal recording: setup, 71 tests passing, MCP client demo](docs/demo/demo.gif)
 
-A real terminal recording (about 50 s) on a fresh clone. It runs `npm ci` → `db:reset` → all 71 tests → the MCP client demo, which discovers the tools, has the case worker submit $300, the manager approve it and finance pay it, then shows the funding summary with $9,700.00 available. It's also available as an [MP4](docs/demo/demo.mp4) and an [asciinema cast](docs/demo/demo.cast). Recorded with [docs/demo/record-demo.sh](docs/demo/record-demo.sh); the only addition is a short pause between demo sections so it can be read.
+A real terminal recording (about 50 s) on a fresh clone. It runs `npm ci` → `db:reset` → all 71 tests → the MCP client demo, which discovers the tools, has the case worker submit $300, the manager approve it and finance pay it, then shows the funding summary with $9,700.00 available. Also available as an [MP4](docs/demo/demo.mp4) and an [asciinema cast](docs/demo/demo.cast).
+
+Both videos were recorded with the scripts in [docs/demo/](docs/demo/). The only addition is a short pause between steps so they can be read.
 
 | Document | Contents |
 |---|---|
@@ -21,11 +31,12 @@ A real terminal recording (about 50 s) on a fresh clone. It runs `npm ci` → `d
 Requires **Node.js 22+** (see `.nvmrc`). Dependencies are pinned to exact versions in `package.json` and `package-lock.json`.
 
 ```bash
-npm ci                 # install pinned dependencies
-npm run build          # compile TypeScript to dist/
-npm run db:reset       # create schema + seed data (data/community-bridge.db)
-npm test               # build + all tests (unit, DB guards, concurrency, MCP E2E)
-npm run demo           # MCP client demo over stdio (no LLM)
+npm ci                     # install pinned dependencies
+npm run build              # compile TypeScript to dist/
+npm run db:reset           # create schema + seed data (data/community-bridge.db)
+npm test                   # build + all tests (unit, DB guards, concurrency, MCP E2E)
+npm run demo               # MCP client demo over stdio (no LLM)
+npm run demo:requirements  # requirement-by-requirement checks over MCP (PASS/FAIL; uses its own temp DB)
 ```
 
 - `npm run db:reset` is the only command that creates or wipes data. Run it again at any time to return to the seed state.
@@ -100,7 +111,7 @@ To prove the test can catch a regression, I temporarily switched to a deferred t
 
 ## Test results (actual)
 
-**71 passed, 0 failed, 0 skipped**, across 6 files, in about 6 s. The full suite was also repeated 3 times with no flakes. Full output is in [docs/test-results.txt](docs/test-results.txt).
+**71 passed, 0 failed, 0 skipped**, across 6 files, in about 6 s. The full suite was also repeated 3 times with no flakes. Full output is in [docs/test-results.txt](docs/test-results.txt). The requirements walkthrough (`npm run demo:requirements`) adds 23 end-to-end checks over MCP, all passing.
 
 | File | Covers |
 |---|---|
