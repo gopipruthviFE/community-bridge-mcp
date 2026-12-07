@@ -1,6 +1,6 @@
 # Specification changes after v1.0
 
-v1.0 (commit `a57ca22`) was written and committed before implementation. These are the significant changes made since then and why.
+v1.0 (commit `3aa2584`) was written and committed before implementation. These are the significant changes made since then and why.
 
 ## R1: Error results carry no `structuredContent`
 

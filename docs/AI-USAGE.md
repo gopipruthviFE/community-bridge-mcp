@@ -5,7 +5,7 @@
 ## 1. Requirements analysis and specification
 
 - **Context / prompt:** the full assignment text, plus: *"Write an implementation-ready spec first: requirement IDs, state machine, budget math, data model, MCP tool contracts, permissions, acceptance criteria with failure cases, an ordered plan, production OAuth notes, and open questions with the assumptions used."*
-- **Result:** `docs/SPEC.md` v1.0, committed before any code (`a57ca22`). It turned the business example ($300 against $10,000) into AC-1…AC-3, added same-state retries returning `alreadyApplied` (FR-9) and an idempotency key for submissions, and listed 8 open questions with assumptions (for example, an approval that doesn't fit stays Pending).
+- **Result:** `docs/SPEC.md` v1.0, committed before any code (`3aa2584`). It turned the business example ($300 against $10,000) into AC-1…AC-3, added same-state retries returning `alreadyApplied` (FR-9) and an idempotency key for submissions, and listed 8 open questions with assumptions (for example, an approval that doesn't fit stays Pending).
 - **How it was checked:** every AC maps to an automated test (`docs/TRACEABILITY.md`), and the business example is asserted exactly (`$9,700.00` available after both approval and payment).
 - **Correction:** during implementation we found that v1.0 contradicted itself: §5.3 said `VALIDATION_ERROR` for another nonprofit's participant or fund, while AC-11 said `NOT_FOUND`. We resolved it to `NOT_FOUND` so existence isn't disclosed (SPEC-CHANGES R2).
 

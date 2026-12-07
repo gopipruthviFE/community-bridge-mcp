@@ -1,6 +1,6 @@
 # Community Bridge Emergency Assistance – MCP Server Specification
 
-Status: **v1.1**. v1.0 was committed before any code (commit `a57ca22`). Changes since then are marked **[R1]**, **[R2]** and explained in [SPEC-CHANGES.md](SPEC-CHANGES.md).
+Status: **v1.1**. v1.0 was committed before any code (commit `3aa2584`). Changes since then are marked **[R1]**, **[R2]** and explained in [SPEC-CHANGES.md](SPEC-CHANGES.md).
 
 ## 1. Context, users, goals
 
