@@ -2,6 +2,12 @@
 
 A headless [MCP](https://modelcontextprotocol.io) server for submitting, approving, rejecting and paying emergency-assistance requests against fixed grant funds. Built in TypeScript with the official MCP SDK and SQLite.
 
+## Demo
+
+![Terminal recording: setup, 71 tests passing, MCP client demo](docs/demo/demo.gif)
+
+A real terminal recording (about 50 s) on a fresh clone. It runs `npm ci` → `db:reset` → all 71 tests → the MCP client demo, which discovers the tools, has the case worker submit $300, the manager approve it and finance pay it, then shows the funding summary with $9,700.00 available. It's also available as an [MP4](docs/demo/demo.mp4) and an [asciinema cast](docs/demo/demo.cast). Recorded with [docs/demo/record-demo.sh](docs/demo/record-demo.sh); the only addition is a short pause between demo sections so it can be read.
+
 | Document | Contents |
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | Specification: requirements, states, money, data model, tools, permissions, acceptance criteria, plan, production security, open questions |
