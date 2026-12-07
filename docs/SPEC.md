@@ -1,6 +1,6 @@
 # Community Bridge Emergency Assistance – MCP Server Specification
 
-Status: **v1.0 (initial, written before implementation)**. Later changes are logged in [SPEC-CHANGES.md](SPEC-CHANGES.md).
+Status: **v1.1**. v1.0 was committed before any code (commit `a57ca22`). Changes since then are marked **[R1]**, **[R2]** and explained in [SPEC-CHANGES.md](SPEC-CHANGES.md).
 
 ## 1. Context, users, goals
 
@@ -134,14 +134,14 @@ Mutating tools carry MCP annotations (`readOnlyHint: false`, `destructiveHint: f
 - `get_funding_summary` returns `{ nonprofit:{id,name}, funds: FundSummary[], totals:{allocation,committed,paid,available} }`.
 
 ### 5.3 Errors
-Tool results with `isError: true` and `structuredContent = { error: { code, message, details? } }` (text content carries the same JSON).
+Tool results with `isError: true` whose text content is the JSON envelope `{ "error": { "code", "message", "details"? } }`. **[R1]** No `structuredContent` on errors.
 
 | Code | When |
 |---|---|
 | `UNAUTHENTICATED` | identity missing/unknown/inactive |
 | `FORBIDDEN` | role may not perform the action |
-| `NOT_FOUND` | ID does not exist **in caller's nonprofit** |
-| `VALIDATION_ERROR` | business validation (e.g. amount 0, > cap, participant/fund not in nonprofit) |
+| `NOT_FOUND` | ID does not exist **in caller's nonprofit**, including a participant/fund referenced by a new request **[R2]** |
+| `VALIDATION_ERROR` | business validation (e.g. amount 0, > cap, blank purpose/reason) |
 | `INVALID_TRANSITION` | disallowed state change (`details.currentStatus`) |
 | `INSUFFICIENT_FUNDS` | approval exceeds available (`details.available`, `details.requested`) |
 | `IDEMPOTENCY_CONFLICT` | same `idempotencyKey`, different payload |
