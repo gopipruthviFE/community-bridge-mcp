@@ -21,6 +21,7 @@ Both videos were recorded with the scripts in [docs/demo/](docs/demo/). The only
 | Document | Contents |
 |---|---|
 | [docs/SPEC.md](docs/SPEC.md) | Specification: requirements, states, money, data model, tools, permissions, acceptance criteria, plan, production security, open questions |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Diagrams: high-level design, request lifecycle, approval sequence with concurrency control, data model, module design, production target |
 | [docs/SPEC-CHANGES.md](docs/SPEC-CHANGES.md) | Changes after the initial spec and why |
 | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Requirement → code → test mapping |
 | [docs/AI-USAGE.md](docs/AI-USAGE.md) | Three examples of AI-assisted work with evidence |
@@ -88,6 +89,8 @@ Use one server entry per identity. The identity is fixed by the launcher, not by
 - Business errors return `isError: true` with text `{"error":{"code","message","details"}}`. The codes are `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_ERROR`, `INVALID_TRANSITION`, `INSUFFICIENT_FUNDS`, `IDEMPOTENCY_CONFLICT` and `INTERNAL`.
 
 ## Key design decisions
+
+Diagrams for everything below are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 - **Layers:** `tools.ts` (MCP schemas and error mapping) → `service.ts` (business rules) → SQLite. Identity (`identity.ts`) and permissions (`permissions.ts`) are separate modules, called first on every tool call. The service is transport-agnostic, so an HTTP transport would only change how the `Caller` is produced (spec §9).
 - **Money:** integer cents end to end. Amounts are input as decimal strings (`"300.00"`) and parsed without floats. Outputs carry `{cents, display}`.
