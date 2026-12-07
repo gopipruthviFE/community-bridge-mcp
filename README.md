@@ -109,7 +109,7 @@ To prove the test can catch a regression, I temporarily switched to a deferred t
 
 ## Time, limitations, next steps
 
-**Actual time spent:** _TODO: fill in your real active time before submitting_
+**Actual time spent:** 1 hour
 
 **Known limitations**
 - SQLite with one database file. Correct across processes on one machine, but not designed for multi-host deployment.
